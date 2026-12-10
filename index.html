@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src 'self' https: data:; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://content.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kako!</title>
+    <meta name="description" content="Escreva de um jeito totalmente novo e 100% grátis!">
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/Kj7ntTW0/Picsart-26-12-09-01-53-36-447.jpg">
+    <link rel="stylesheet" href="temas.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="temas.js"></script>
+</head>
+<body>
+    <main id="editor-container">
+        <div id="doc-flow" class="doc-flow" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Documento" data-placeholder="Digite aqui..."></div>
+        <noscript><p>O Kako! precisa de JavaScript para funcionar.</p></noscript>
+    </main>
+
+    <div id="format-toolbar" class="no-print" role="toolbar" aria-label="Formatação de texto">
+        <button type="button" class="fmt-btn fmt-bold" data-fmt="bold" title="Negrito" aria-label="Negrito">B</button>
+        <button type="button" class="fmt-btn fmt-italic" data-fmt="italic" title="Itálico" aria-label="Itálico">I</button>
+        <button type="button" class="fmt-btn fmt-underline" data-fmt="underline" title="Sublinhado" aria-label="Sublinhado">A</button>
+        <button type="button" class="fmt-btn fmt-strike" data-fmt="strike" title="Tachado" aria-label="Tachado">S</button>
+        <button type="button" class="fmt-btn fmt-toggle-bold" data-fmt="toggle-bold" title="Alternar negrito" aria-label="Alternar negrito" aria-pressed="false">T</button>
+    </div>
+
+    <!-- A ordem importa: utils → interpretador → editor → gaveta → módulos (Firebase). -->
+    <script src="utils.js"></script>
+    <script src="interpretador.js"></script>
+    <script src="script.js"></script>
+    <script src="calculadora.js"></script>
+    <script src="documentos_salvos.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="nuvem.js"></script>
+    <script src="ponteiro.js"></script>
+</body>
+</html>

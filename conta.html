@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src 'self' https: data:; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://content.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Conta - Kako!</title>
+    <link rel="stylesheet" href="temas.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+    <script src="temas.js"></script>
+</head>
+<body data-page="conta">
+    <main id="account-container">
+        <section class="card" aria-label="Gerenciar conta">
+            <div class="top-bar">
+                <a href="index.html" class="back-link">← Voltar ao editor</a>
+                <button type="button" id="acc-logout-btn" class="btn btn--inline">Sair</button>
+            </div>
+
+            <h1 class="card-title">Gerenciar conta</h1>
+
+            <div class="avatar-row">
+                <img id="acc-avatar-preview" class="avatar-preview" src="https://i.postimg.cc/Kj7ntTW0/Picsart-26-12-09-01-53-36-447.jpg" alt="Foto de perfil" referrerpolicy="no-referrer">
+                <div class="avatar-inputs">
+                    <label for="acc-photo-file">Foto do aparelho</label>
+                    <input type="file" id="acc-photo-file" accept="image/*">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="acc-photo-url">Ou link da foto de perfil (URL)</label>
+                <input type="url" id="acc-photo-url" placeholder="https://..." maxlength="2000" inputmode="url" autocomplete="off">
+                <span class="field-hint">Use um link https. A foto fica salva apenas neste aparelho.</span>
+            </div>
+
+            <div class="field">
+                <label for="acc-name">Nome</label>
+                <input type="text" id="acc-name" placeholder="Seu nome completo" autocomplete="name" maxlength="200">
+            </div>
+
+            <div class="field">
+                <label for="acc-display-name">Nome de display</label>
+                <input type="text" id="acc-display-name" placeholder="Como aparece no editor" autocomplete="nickname" maxlength="100">
+            </div>
+
+            <div class="field">
+                <label for="acc-bio">Descrição</label>
+                <textarea id="acc-bio" maxlength="180" placeholder="Escreva uma breve descrição sobre você..."></textarea>
+            </div>
+
+            <div class="account-meta">
+                <div><strong>E-mail:</strong> <span id="acc-email">—</span></div>
+                <div><strong>Status do e-mail:</strong> <span id="acc-verified">—</span></div>
+                <div><strong>Login via:</strong> <span id="acc-provider">—</span></div>
+            </div>
+
+            <button type="button" id="acc-save-btn" class="btn btn--primary">Salvar alterações</button>
+            <button type="button" id="acc-verify-btn" class="btn" hidden>Reenviar verificação de e-mail</button>
+            <button type="button" id="acc-reset-pass-btn" class="btn">Redefinir senha por e-mail</button>
+
+            <div class="danger-zone">
+                <div id="acc-delete-password-field" class="field" hidden>
+                    <label for="acc-delete-password">Confirme sua senha para excluir a conta</label>
+                    <input type="password" id="acc-delete-password" autocomplete="current-password" maxlength="128">
+                </div>
+                <button type="button" id="acc-delete-btn" class="btn btn--danger">Excluir conta</button>
+            </div>
+
+            <div id="acc-status" class="status" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script src="utils.js"></script>
+    <script type="module" src="conta.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+/* Estilos compartilhados por login.html e conta.html */
+
+[hidden] {
+    display: none !important;
+}
+
+.card {
+    max-width: 440px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--toolbar-bg);
+    box-shadow: var(--toolbar-shadow);
+}
+
+.card-title {
+    margin: 0 0 6px;
+    font-size: 16pt;
+    color: var(--h1-color);
+    border: none;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.card-subtitle {
+    margin: 0 0 14px;
+    font-size: 9.5pt;
+    color: var(--text-muted);
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.back-link {
+    color: var(--h1-color);
+    font-size: 9.5pt;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---------- botões ---------- */
+
+.btn {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font: inherit;
+    font-size: 9.5pt;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn:active {
+    background: var(--btn-active-bg);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.btn--primary {
+    border-color: var(--highlight-border);
+    background: var(--highlight-bg);
+}
+
+.btn--danger {
+    border-color: #dc2626;
+    color: #ef4444;
+}
+
+.btn--inline {
+    width: auto;
+    height: 30px;
+    margin: 0;
+    padding: 0 14px;
+}
+
+.link-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: var(--h1-color);
+    font: inherit;
+    font-size: 9pt;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- campos ---------- */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.field label {
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.field input,
+.field textarea {
+    padding: 9px 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 16px; /* evita zoom automático no iOS */
+    outline: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--highlight-border);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.field-hint {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+}
+
+/* ---------- status ---------- */
+
+.status {
+    margin-top: 12px;
+    min-height: 18px;
+    font-size: 9pt;
+    color: var(--text-muted);
+}
+
+.status.error {
+    color: #ef4444;
+}
+
+/* ---------- login ---------- */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 14px;
+    color: var(--text-muted);
+    font-size: 8.5pt;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tab-btn {
+    flex: 1;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font: inherit;
+    font-size: 9.5pt;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    border-color: var(--highlight-border);
+    background: var(--highlight-bg);
+    color: var(--h1-color);
+}
+
+.auth-section {
+    display: none;
+}
+
+.auth-section.active {
+    display: block;
+}
+
+.forgot-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: -4px 0 12px;
+}
+
+.logged-box {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.logged-box.visible {
+    display: flex;
+}
+
+.logged-label {
+    font-size: 9pt;
+    color: var(--text-muted);
+}
+
+.logged-name {
+    font-size: 10.5pt;
+    color: var(--h1-color);
+}
+
+.auth-panels.hidden {
+    display: none;
+}
+
+/* ---------- conta ---------- */
+
+.avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.avatar-preview {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--highlight-border);
+    background: var(--bg-page);
+    flex-shrink: 0;
+}
+
+.avatar-inputs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.avatar-inputs label {
+    font-size: 9pt;
+    font-weight: 600;
+}
+
+.avatar-inputs input {
+    font-size: 8.5pt;
+    max-width: 100%;
+}
+
+.account-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--bg-page);
+    font-size: 9pt;
+    color: var(--text-muted);
+}
+
+.danger-zone {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}

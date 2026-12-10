@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// Cada usuário só lê e grava os próprios dados (perfil e documentos),
+// e só no formato que o app realmente usa (campos fixos, tipos e tamanhos limitados).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isStr(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    // Campo opcional: ausente ou string dentro do limite.
+    function optStr(data, key, max) {
+      return !(key in data) || isStr(data[key], max);
+    }
+
+    function optMap(data, key) {
+      return !(key in data) || data[key] is map;
+    }
+
+    function validProfile(uid) {
+      let d = request.resource.data;
+      return d.uid == uid
+        && d.keys().hasOnly(['uid', 'email', 'nome', 'displayName', 'provider', 'createdAt', 'bio', 'updatedAt'])
+        && optStr(d, 'email', 320)
+        && optStr(d, 'nome', 200)
+        && optStr(d, 'displayName', 100)
+        && optStr(d, 'provider', 20)
+        && optStr(d, 'createdAt', 40)
+        && optStr(d, 'updatedAt', 40)
+        && optStr(d, 'bio', 500);
+    }
+
+    function validDoc(uid, docId) {
+      let d = request.resource.data;
+      return d.uid == uid
+        && d.id == docId
+        && d.keys().hasAll(['id', 'uid', 'contentHtml'])
+        && d.keys().hasOnly(['id', 'uid', 'title', 'savedAt', 'syncedAt', 'theme', 'settings', 'vocabulary', 'counters', 'contentHtml', 'contentCales'])
+        && isStr(d.contentHtml, 900000)
+        && optStr(d, 'contentCales', 900000)
+        && optStr(d, 'title', 200)
+        && optStr(d, 'savedAt', 40)
+        && optStr(d, 'syncedAt', 40)
+        && optStr(d, 'theme', 30)
+        && optMap(d, 'settings')
+        && optMap(d, 'vocabulary')
+        && optMap(d, 'counters');
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile(uid);
+
+      match /docs/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validDoc(uid, docId);
+      }
+    }
+
+    // Todo o resto fica fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

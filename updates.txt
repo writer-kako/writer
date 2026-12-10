@@ -1,0 +1,11 @@
+# Novidades e melhorias
+
+> Editor em texto corrido com formatação ao sair do foco ou usar Enter
+> Barra de formatação acima do teclado com B, I, A, S e T
+> Temas variados (incluindo dark e dracula) e comando !theme
+> Gaveta de documentos salvos com criação de novo documento e exportação
+> Contas e sincronização na nuvem
+> Mais seguro: colar vira texto puro e documentos são sanitizados
+> Tabelas, mídias e legendas preservadas ao reformatar
+> Resultado de contas em tempo real: digite 2 + 2 e o resultado aparece ao lado (só uma dica, não entra no texto)
+> Segurança reforçada: regras da nuvem mais rígidas, proteção contra conteúdo malicioso e dados limpos ao sair da conta
